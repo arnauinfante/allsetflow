@@ -7,6 +7,9 @@
 <meta name="description" content="Automatizo tareas repetitivas y conecto los programas que ya usa tu negocio, con precio cerrado.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22Allsetflow%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%230b4f60%22/%3E%3Cg%20transform%3D%22translate%288.200%208.200%29%20scale%28.66%29%22%3E%3Cpath%20d%3D%22M8.500%2039.500L21.300%2011.200Q24%205.800%2026.700%2011.200L39.500%2039.500%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2234.500%22%20r%3D%225%22%20fill%3D%22%23f4e66a%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://arnauinfante.github.io/allsetflow/">
+<link rel="alternate" hreflang="es" href="https://arnauinfante.github.io/allsetflow/">
+<link rel="alternate" hreflang="ca" href="https://arnauinfante.github.io/allsetflow/ca/">
+<link rel="alternate" hreflang="x-default" href="https://arnauinfante.github.io/allsetflow/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Allsetflow">
@@ -148,7 +151,7 @@ nav>div{position:relative;pointer-events:auto;min-height:56px;padding:0 24px;bor
 .menu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .menu path{transition:d .2s}
 .menu[aria-expanded=true] path{d:path("M6 6L18 18M6 18L18 6")}
-@media(max-width:560px){.menu{display:grid;place-items:center}
+@media(max-width:760px){.menu{display:grid;place-items:center}
 .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:10px;border-radius:24px;background:#0b4f60;box-shadow:inset 0 1px 1px #ffffff80,0 24px 48px -12px #032129}
 .menu[aria-expanded=true]+.links{display:flex}
 .links a{min-height:52px;padding:0 16px;font-size:18px;border-radius:16px}.links a:hover{background:#ffffff1f;text-decoration:none}}
@@ -167,11 +170,16 @@ nav>div{position:relative;pointer-events:auto;min-height:56px;padding:0 24px;bor
 .try .priv{margin-top:14px;font-size:15px;color:var(--soft)}
 @media(max-width:1000px){.serv::after{bottom:170px}}
 @media(max-width:760px){.try .in{grid-template-columns:minmax(0,1fr)}}
+.lang{display:flex;align-items:center;gap:2px}.lang span{opacity:.5}
+nav .lang a{justify-content:center;min-width:40px;font-size:15px}.lang a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:6px}
+.logo svg{flex:none}
+@media(max-width:760px){nav>div{gap:16px}.menu{order:1}}
+@media(max-width:420px){.tabs button{font-size:13px;padding:0 2px}}
 </style>
 </head>
 <body>
 <header class="blue" id="inicio">
-<nav><div class="glass"><a class="logo" href="#inicio" aria-label="Allsetflow, ir al inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8.500 39.500L21.300 11.200Q24 5.800 26.700 11.200L39.500 39.500" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="34.500" r="5" fill="#f4e66a"/></svg>Allsetflow</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#dudas">Dudas</a><a href="#contacto">Contacto</a></div></div></nav>
+<nav><div class="glass"><a class="logo" href="#inicio" aria-label="Allsetflow, ir al inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8.500 39.500L21.300 11.200Q24 5.800 26.700 11.200L39.500 39.500" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="34.500" r="5" fill="#f4e66a"/></svg>Allsetflow</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#dudas">Dudas</a><a href="#contacto">Contacto</a></div><div class="lang" role="group" aria-label="Idioma"><a href="./" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a><span aria-hidden="true">|</span><a href="ca/" lang="ca" hreflang="ca" aria-label="Català">CA</a></div></div></nav>
 <section class="band hero"><div class="in">
   <div>
     <h1>Deja de copiar datos a mano</h1>
@@ -323,11 +331,11 @@ show(0);draw();
 // Demo: extrae los datos de un pedido con reglas sencillas, todo en el navegador.
 const leer=txt=>{
   const l=txt.split('\n').map(x=>x.trim()).filter(Boolean);
-  const lineas=l.map(x=>x.match(/^[-•*]?\s*(\d{1,5})\s*(?:x\s+)?([a-záéíóúüñç].*)$/i)).filter(Boolean).map(m=>[m[1],m[2].replace(/[.,;]$/,'')]);
-  const fin=l.findIndex(x=>/^(muchas gracias|gracias|(un )?saludos?|atentamente)\b/i.test(x));
+  const lineas=l.map(x=>x.match(/^[-•*]?\s*(\d{1,5})\s*(?:x\s+)?([a-záàéèíïóòúüñç].*)$/i)).filter(Boolean).map(m=>[m[1],m[2].replace(/[.,;]$/,'')]);
+  const fin=l.findIndex(x=>/^((muchas |moltes )?(gracias|gràcies)|(un )?saludos?|salutacions|atentamente|atentament)\b/i.test(x));
   return{
     Cliente:fin>=0?l[fin+1]??'':'',
-    Entrega:txt.match(/(?:para el|entrega(?:r)?(?: el)?|antes del)\s+([^.,:;\n]+)/i)?.[1].trim()??'',
+    Entrega:txt.match(/(?:para el|per al|entrega(?:r)?(?: el)?|lliurament(?: el)?|antes del|abans del)\s+([^.,:;\n]+)/i)?.[1].trim()??'',
     'Teléfono':txt.match(/(?:\+34\s?)?\b[6789]\d{2}(?:[ .-]?\d{3}){2}\b|\b[6789]\d{2}(?:[ .-]?\d{2}){3}\b/)?.[0]??'',
     lineas
   };
