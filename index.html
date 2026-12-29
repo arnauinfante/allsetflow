@@ -42,7 +42,6 @@ a{color:inherit}
 .btn.alt{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff8c}
 .btn.alt:hover{background:#ffffff1f}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px}
-.blue{background:var(--blue);color:#fff}
 .blue :focus-visible{outline-color:#fff}
 
 nav{display:flex;align-items:center;gap:4px 28px;padding:14px max(5vw,16px)}
@@ -87,10 +86,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--link);curso
 
 .tint{background:var(--tint)}
 .serv,.steps{position:relative;isolation:isolate;overflow:hidden}
-.serv::before,.serv::after,.steps::before,.steps::after{content:"";position:absolute;z-index:-1;border-radius:50%}
-.serv{background:radial-gradient(60% 80% at 10% 0%,#1d8296,transparent 70%),radial-gradient(60% 90% at 100% 100%,#083542,transparent 70%),#0b4f60;color:#fff}
-.serv::before{width:340px;height:340px;left:36%;top:90px;background:linear-gradient(150deg,#8fe0ea,#2796ab 60%,#0f6579)}
-.serv::after{width:250px;height:250px;right:max(-50px,calc(50vw - 660px));bottom:60px;background:linear-gradient(150deg,#fdf6b0,#f4e66a 45%,#d9c73a)}
+.steps::before,.steps::after{content:"";position:absolute;z-index:-1;border-radius:50%}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
 .card{background:#ffffffc2;color:#0b2229;border-radius:28px;padding:clamp(20px,2.4vw,30px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 16px;align-content:start}
 .card p{color:#1f3d47;margin-top:8px}
@@ -125,10 +121,7 @@ footer{background:#0b2229;color:#acc8cf;padding:26px max(5vw,16px);font-size:15p
 html{scroll-padding-top:36px}
 nav{position:fixed;z-index:10;top:12px;left:0;right:0;padding:0 max(5vw,16px);pointer-events:none}
 nav>div{position:relative;pointer-events:auto;min-height:56px;padding:0 24px;border-radius:28px;max-width:1228px;background:#0b4f60cc;color:#fff}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(108px,11vw,148px);background:radial-gradient(70% 90% at 88% 10%,#1d8296,transparent 70%),radial-gradient(60% 80% at 8% 100%,#083542,transparent 70%)}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%}
-.hero::before{width:300px;height:300px;right:max(-60px,calc(50vw - 680px));top:70px;background:linear-gradient(150deg,#fdf6b0,#f4e66a 45%,#d9c73a)}
-.hero::after{width:360px;height:360px;left:46%;bottom:-110px;background:linear-gradient(150deg,#8fe0ea,#2796ab 60%,#0f6579)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(108px,11vw,148px)}
 .glass{-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:var(--lens,blur(14px)) saturate(1.6);box-shadow:inset 0 1px 1px #ffffffd9,inset 1px 0 1px #ffffff66,inset 0 -1px 1px #ffffff59,inset 0 0 18px #ffffff24,0 18px 44px -14px #03212999}
 .demo{position:relative;overflow:hidden;background:#ffffffb8;border-radius:30px}
 .demo>*{position:relative}
@@ -139,7 +132,7 @@ nav>div{position:relative;pointer-events:auto;min-height:56px;padding:0 24px;bor
 .ic{background:#ffffffd9}
 .outs::before,.out::before{background:#5f98a5}
 .btn.alt{background:#ffffff1f}.btn.alt:hover{background:#ffffff38}
-@media(max-width:760px){.steps::after{top:210px;left:64%}.hero::before{width:210px;height:210px;top:auto;bottom:250px;right:-80px}.hero::after{width:260px;height:260px;left:-90px;bottom:-60px}}
+@media(max-width:760px){.steps::after{top:210px;left:64%}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav>div{background:#0b4f60}.demo{background:#fff}}
 @media(prefers-reduced-transparency:reduce){.card{background:#fff}li{background:var(--bg)}.glass{-webkit-backdrop-filter:none;backdrop-filter:none}nav>div{background:#0b4f60}.demo{background:#fff}}
 
@@ -168,16 +161,31 @@ nav>div{position:relative;pointer-events:auto;min-height:56px;padding:0 24px;bor
 .try .miss{font-weight:600;color:light-dark(#9a3412,#fdba74)}
 .try .acts{margin-top:18px}.try .btn.alt{color:var(--ink);background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}.try .btn.alt:hover{background:var(--line)}
 .try .priv{margin-top:14px;font-size:15px;color:var(--soft)}
-@media(max-width:1000px){.serv::after{bottom:170px}}
 @media(max-width:760px){.try .in{grid-template-columns:minmax(0,1fr)}}
 .lang{display:flex;align-items:center;gap:2px}.lang span{opacity:.5}
 nav .lang a{justify-content:center;min-width:40px;font-size:15px}.lang a[aria-current]{font-weight:600;text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:6px}
 .logo svg{flex:none}
 @media(max-width:760px){nav>div{gap:16px}.menu{order:1}}
 @media(max-width:420px){.tabs button{font-size:13px;padding:0 2px}}
+/* Fondo fijo con ondas: las secciones claras son opacas y se deslizan por encima */
+html{background:#0b4f60}body{background:none}
+.blue,.hero,.serv,.end{background:none;color:#fff}
+.calc,.plain{background:var(--bg)}
+.waves{position:fixed;inset:0;height:100lvh;overflow:hidden;z-index:-1;pointer-events:none;background:radial-gradient(60% 70% at 92% 0%,#176f80,transparent 70%),radial-gradient(60% 80% at 8% 100%,#083542,transparent 70%),#0b4f60}
+.waves i{position:absolute;inset:0 auto 0 0;width:calc(100% + var(--w));background:var(--img) 0 0/var(--w) 100% repeat-x;animation:wave var(--t) linear infinite;will-change:transform}
+.waves i:nth-child(1){--w:1600px;--t:100s;--img:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 800%22 preserveAspectRatio=%22none%22%3E%3ClinearGradient id=%22g%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%231f8ba0%22 stop-opacity=%22.42%22/%3E%3Cstop offset=%221%22 stop-color=%22%231f8ba0%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3Cpath fill=%22url(%23g)%22 d=%22M0 330C267 170 533 170 800 330S1333 490 1600 330V800H0Z%22/%3E%3C/svg%3E")}
+.waves i:nth-child(2){--w:2000px;--t:140s;--img:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 2000 800%22 preserveAspectRatio=%22none%22%3E%3ClinearGradient id=%22g%22 x2=%220%22 y2=%221%22%3E%3Cstop stop-color=%22%238fe0ea%22 stop-opacity=%22.16%22/%3E%3Cstop offset=%221%22 stop-color=%22%238fe0ea%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3Cpath fill=%22url(%23g)%22 d=%22M0 520C333 700 667 700 1000 520S1667 340 2000 520V800H0Z%22/%3E%3C/svg%3E");animation-direction:reverse}
+.waves b{position:absolute;inset:0;overflow:hidden;opacity:.8;-webkit-mask:linear-gradient(90deg,transparent 62%,#000 92%);mask:linear-gradient(90deg,transparent 62%,#000 92%)}
+.waves b i:nth-child(1){--w:2400px;--t:170s;--img:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 2400 800%22 preserveAspectRatio=%22none%22%3E%3Cpath fill=%22%23f4e66a%22 d=%22M0 600C400 430 800 430 1200 600S2000 770 2400 600V622C2000 830 1600 830 1200 650S400 470 0 622Z%22/%3E%3C/svg%3E")}
+.waves.off i{animation-play-state:paused}
+@keyframes wave{to{transform:translate3d(calc(-1*var(--w)),0,0)}}
+@media(max-width:760px){.waves b{display:none}}
+@media(prefers-reduced-motion:reduce){.waves i{animation:none}}
+.hero p,.end p,.note{color:#eef8fa}
 </style>
 </head>
 <body>
+<div class="waves" aria-hidden="true"><i></i><i></i><b><i></i></b></div>
 <header class="blue" id="inicio">
 <nav><div class="glass"><a class="logo" href="#inicio" aria-label="Allsetflow, ir al inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8.500 39.500L21.300 11.200Q24 5.800 26.700 11.200L39.500 39.500" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="34.500" r="5" fill="#f4e66a"/></svg>Allsetflow</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><div class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#dudas">Dudas</a><a href="#contacto">Contacto</a></div><div class="lang" role="group" aria-label="Idioma"><a href="./" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a><span aria-hidden="true">|</span><a href="ca/" lang="ca" hreflang="ca" aria-label="Català">CA</a></div></div></nav>
 <section class="band hero"><div class="in">
@@ -267,7 +275,7 @@ Cafetería Ejemplo</textarea>
   </ol>
 </div></section>
 
-<section class="band" id="dudas"><div class="in two">
+<section class="band plain" id="dudas"><div class="in two">
   <div>
     <h2>Hablas con quien lo construye</h2>
     <p>Soy Arnau, la persona detrás de Allsetflow. Soy ingeniero de software cerca de Barcelona, con 7 años de experiencia profesional. He desarrollado aplicaciones web, integraciones y sistemas de datos con Java, Python y Angular.</p>
@@ -388,6 +396,12 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
   const card=document.querySelector('.demo');
   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')});
 }
+const oscuras=new Set();
+const ondas=new IntersectionObserver(l=>{
+  for(const x of l)oscuras[x.isIntersecting?'add':'delete'](x.target);
+  document.querySelector('.waves').classList.toggle('off',!oscuras.size);
+});
+document.querySelectorAll('.hero,.serv,.end').forEach(x=>ondas.observe(x));
 const openMenu=o=>$('menu').setAttribute('aria-expanded',o);
 $('menu').addEventListener('click',()=>openMenu($('menu').getAttribute('aria-expanded')!=='true'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu')&&(!e.target.closest('#links')||e.target.closest('a')))openMenu(false)});
